@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "id": "neoport",
+  "version": "${version}",
+  "name": "NeoPort",
+  "description": "The part of the NeoForge API that Industrial Foregoing and Titanium need, on top of Fabric API.",
+  "license": "LGPL-2.1-only",
+  "environment": "*",
+  "accessWidener": "neoport.accesswidener",
+  "entrypoints": {
+    "main": [
+      "com.acula.neoport.NeoPort"
+    ],
+    "client": [
+      "com.acula.neoport.NeoPortClient"
+    ],
+    "server": [
+      "com.acula.neoport.NeoPortServer"
+    ]
+  },
+  "mixins": [
+    "neoport.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.10",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "fabric-api": "*",
+    "forgeconfigapiport": "*"
+  },
+  "custom": {
+    "loom:injected_interfaces": {
+      "net/minecraft/class_3611": [
+        "com/acula/neoport/neoforge/common/extensions/IFluidExtension"
+      ],
+      "net/minecraft/class_3610": [
+        "com/acula/neoport/neoforge/common/extensions/IFluidStateExtension"
+      ],
+      "net/minecraft/class_1937": [
+        "com/acula/neoport/neoforge/common/extensions/ILevelExtension"
+      ],
+      "net/minecraft/class_1799": [
+        "com/acula/neoport/neoforge/common/extensions/IItemStackExtension"
+      ],
+      "net/minecraft/class_1792": [
+        "com/acula/neoport/neoforge/common/extensions/IItemExtension"
+      ],
+      "net/minecraft/class_2248": [
+        "com/acula/neoport/neoforge/common/extensions/IBlockExtension"
+      ],
+      "net/minecraft/class_1297": [
+        "com/acula/neoport/neoforge/common/extensions/IEntityExtension"
+      ],
+      "net/minecraft/class_2586": [
+        "com/acula/neoport/neoforge/common/extensions/IBlockEntityExtension"
+      ],
+      "net/minecraft/class_1657": [
+        "com/acula/neoport/neoforge/common/extensions/IPlayerExtension"
+      ],
+      "net/minecraft/class_332": [
+        "com/acula/neoport/neoforge/client/extensions/IGuiGraphicsExtension"
+      ]
+    }
+  }
+}

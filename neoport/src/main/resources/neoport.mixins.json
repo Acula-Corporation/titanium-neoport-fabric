@@ -1,0 +1,59 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.acula.neoport.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "BlockEntityMixin",
+    "BlockMixin",
+    "EntityMixin",
+    "ExperienceOrbMixin",
+    "FluidMixin",
+    "FluidStateMixin",
+    "ItemEntityMixin",
+    "ItemMixin",
+    "ItemStackMixin",
+    "LevelMixin",
+    "LivingEntityMixin",
+    "PlayerMixin",
+    "ServerLevelMixin",
+    "ServerPlayerMixin",
+    "TagLoaderMixin",
+    "TrunkPlacerMixin",
+    "fluid.EntityMixin",
+    "fluid.FloatGoalMixin",
+    "fluid.ItemEntityMixin",
+    "fluid.LivingEntityMixin",
+    "fluid.SwimMixin",
+    "fluid.WalkNodeEvaluatorMixin",
+    "soil.BambooSaplingBlockMixin",
+    "soil.BambooStalkBlockMixin",
+    "soil.BigDripleafBlockMixin",
+    "soil.BushBlockMixin",
+    "soil.CactusBlockMixin",
+    "soil.ChorusFlowerBlockMixin",
+    "soil.ChorusPlantBlockMixin",
+    "soil.CocoaBlockMixin",
+    "soil.CropBlockMixin",
+    "soil.MangrovePropaguleBlockMixin",
+    "soil.MushroomBlockMixin",
+    "soil.PitcherCropBlockMixin",
+    "soil.SmallDripleafBlockMixin",
+    "soil.SugarCaneBlockMixin"
+  ],
+  "client": [
+    "client.ClientLevelMixin",
+    "client.GuiGraphicsMixin",
+    "client.ItemInHandRendererMixin",
+    "client.MinecraftMixin",
+    "client.PlayerRendererMixin",
+    "client.RenderSystemMixin",
+    "fluid.LocalPlayerMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "mixinextras": {
+    "minVersion": "0.4.0"
+  }
+}

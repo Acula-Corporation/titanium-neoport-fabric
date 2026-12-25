@@ -1,0 +1,62 @@
+plugins {
+    id 'fabric-loom' version "${loom_version}" apply false
+}
+
+subprojects {
+    apply plugin: 'fabric-loom'
+    apply plugin: 'java-library'
+
+    group = 'com.buuz135'
+
+    repositories {
+        exclusiveContent {
+            forRepository { maven { name = 'Modrinth'; url = 'https://api.modrinth.com/maven' } }
+            filter { includeGroup 'maven.modrinth' }
+        }
+        maven { name = 'BlameJared'; url = 'https://maven.blamejared.com/' }
+        maven {
+            name = 'FTB'
+            url = 'https://maven.ftb.dev/releases'
+            content { includeGroup 'dev.ftb.mods' }
+        }
+        maven { name = 'Ladysnake'; url = 'https://maven.ladysnake.org/releases'; content { includeGroupByRegex 'org\\.ladysnake.*' } }
+    }
+
+    dependencies {
+        minecraft "com.mojang:minecraft:${minecraft_version}"
+        mappings loom.officialMojangMappings()
+        modImplementation "net.fabricmc:fabric-loader:${loader_version}"
+        modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+        modImplementation "maven.modrinth:forge-config-api-port:${forge_config_api_port_version}"
+        modImplementation "teamreborn:energy:${energy_version}"
+        implementation "com.electronwill.night-config:core:${night_config_version}"
+        implementation "com.electronwill.night-config:toml:${night_config_version}"
+        compileOnly 'com.google.code.findbugs:jsr305:3.0.2'
+    }
+
+    loom {
+        // One access widener for all modules; it ships with neoport, which every module depends on.
+        accessWidenerPath = rootProject.file('neoport/src/main/resources/neoport.accesswidener')
+    }
+
+    java {
+        toolchain.languageVersion = JavaLanguageVersion.of(21)
+        withSourcesJar()
+    }
+
+    tasks.withType(JavaCompile).configureEach {
+        options.encoding = 'UTF-8'
+        options.release = 21
+        options.compilerArgs += ['-Xmaxerrs', '5000']
+    }
+
+    jar {
+        from(project.projectDir) { include 'LICENSE*' }
+    }
+
+    processResources {
+        def props = [version: "${minecraft_version}-${[':titanium': titanium_version, ':neoport': neoport_version][project.path]}", minecraft_version: minecraft_version]
+        inputs.properties props
+        filesMatching('fabric.mod.json') { expand props }
+    }
+}
